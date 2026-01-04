@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Nurture | Login</title>
+</head>
+<body>
+  <h2>Nurture Journal Login</h2>
+
+  <input id="username" placeholder="Username" /><br><br>
+  <input id="password" type="password" /><br><br>
+
+  <button onclick="login()">Login</button>
+  <p id="error" style="color:red;"></p>
+
+  <script>
+    async function login() {
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: username.value,
+          password: password.value
+        })
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        window.location.href = data.redirect;
+      } else {
+        error.innerText = data.message;
+      }
+    }
+  </script>
+</body>
+</html>
